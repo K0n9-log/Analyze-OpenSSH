@@ -5,12 +5,12 @@ sshd (listener)
   - (parent) server accept loop
   - (child) execve(sshd-session)            # one per connection
     - privsep_preauth: fork()               # privilege separate
-    - (parent) user session                 # monitor [root]
-    - (child) execve(sshd-auth)             # pre-auth, unprivileged
-        - KEX, authentication
+      - (parent) user session               # monitor [root]
+      - (child) execve(sshd-auth)           # pre-auth, unprivileged
+        - KEX, authentication, exit(0)
     - privsep_postauth: fork()              # after successful auth
-        - (parent) sshd-session             # monitor [root]
-        - (child) drop privileges           # user session
+      - (parent) sshd-session               # monitor [root]
+      - (child) drop privileges             # user session
 
 ### [1] sshd (Listener) - sshd.c
 
