@@ -1,17 +1,16 @@
 Process Architecture
 
 sshd (listener)
-
-- accept → fork()
-  - (parent) server accept loop
-  - (child) execve(sshd-session)            # one per connection
-    - privsep_preauth: fork()               # privilege separate
-    - (parent) user session                 # monitor [root]
-    - (child) execve(sshd-auth)             # pre-auth, unprivileged
-        - KEX, authentication
-    - privsep_postauth: fork()              # after successful auth
-        - (parent) sshd-session             # monitor [root]
-        - (child) drop privileges           # user session
+→ accept → fork()
+  → (parent) server accept loop
+  → (child) execve(sshd-session)            # one per connection
+    → privsep_preauth: fork()               # privilege separate
+    → (parent) user session                 # monitor [root]
+    → (child) execve(sshd-auth)             # pre-auth, unprivileged
+        → KEX, authentication
+    → privsep_postauth: fork()              # after successful auth
+        → (parent) sshd-session             # monitor [root]
+        → (child) drop privileges           # user session
 
 ### [1] sshd (Listener) - sshd.c
 
@@ -103,26 +102,21 @@ Fork #4 branches:
 5-2. Channel open handling
 
 SSH2_MSG_CHANNEL_OPEN received
-
-→ server_input_channel_open()
-
-→ server_request_session()           // "session" type
-
-→ session_open()                     // Create the Session object
-→ SSH2_MSG_CHANNEL_OPEN_CONFIRMATION reply
+  → server_input_channel_open()
+    → server_request_session()             // "session" type
+      → session_open()                     // Create the Session object
+      → SSH2_MSG_CHANNEL_OPEN_CONFIRMATION reply
 
 5-3. Channel request handling (shell/exec/pty)
 
 SSH2_MSG_CHANNEL_REQUEST received
 
 → server_input_channel_req()
-
-→ session_input_channel_req()
-
-- "pty-req" → session_pty_req()       // Allocate the PTY (no fork)
-- "shell"       → session_shell_req()    → do_exec(ssh, s, NULL)
-- "exec"       → session_exec_req()    → do_exec(ssh, s, cmd)
-- "subsystem" → session_subsystem_req() → do_exec(ssh, s, cmd)
+  → session_input_channel_req()
+    - "pty-req"   → session_pty_req()       // Allocate the PTY (no fork)
+    - "shell"     → session_shell_req()     → do_exec(ssh, s, NULL)
+    - "exec"      → session_exec_req()      → do_exec(ssh, s, cmd)
+    - "subsystem" → session_subsystem_req() → do_exec(ssh, s, cmd)
 
 5-4. Command execution - do_exec() → Fork #5
 
