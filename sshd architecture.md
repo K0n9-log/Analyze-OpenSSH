@@ -145,10 +145,14 @@ do_exec()
 
 Fork summary
 
-[Fork #1] sshd main() → daemon()         : Daemonize
+[Fork #1] sshd main() → daemon()          : Daemonize
+
 [Fork #2] server_accept_loop()            : Create one sshd-session per connection
+
 [Fork #3] privsep_preauth()               : Split off the pre-auth unprivileged process
+
 [Fork #4] privsep_postauth()              : Split off the post-auth user-privilege process
+
 [Fork #5] do_exec_no_pty/do_exec_pty()    : Run the actual shell/command
 
 ---
