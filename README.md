@@ -1,2 +1,2 @@
 # Analyze-OpenSSH
-Analyze OpenSSH source code
+Analyze OpenSSH architecture & source code
