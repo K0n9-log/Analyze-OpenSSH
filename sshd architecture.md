@@ -20,8 +20,7 @@ Function execution flow
 | 1 | main() | Entry point |
 | --- | --- | --- |
 | 2 | initialize_server_options() | Initialize default option values |
-| 3 | load_server_config() /
-parse_server_config() | Parse sshd_config |
+| 3 | load_server_config() / parse_server_config() | Parse sshd_config |
 | 4 | sshkey_load_private() | Load host keys |
 | 5 | daemon(0,0) | [Fork #1] Daemonize |
 | 6 | server_listen() | Bind listen sockets, srclimit_init() |
