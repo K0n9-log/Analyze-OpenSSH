@@ -71,7 +71,7 @@ Fork #4 branches:
 | --- | --- |
 | monitor_child_preauth() | Mediates sshd-auth's requests during pre-auth (key signing, PAM, etc.) |
 | monitor_child_postauth() | Mediates the user session's privileged requests during post-auth |
-| mm_answer_*() family | Handler functions for each request type |
+| mm_answer_*() | Handler functions for each request type |
 
 ### [4] sshd-auth (unprivileged) - sshd-auth.c
 
