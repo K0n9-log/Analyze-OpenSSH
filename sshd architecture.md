@@ -157,6 +157,7 @@ Fork summary
 
 ---
 
+
 ## pre-auth
 
 The process that handles the stage before authentication during SSH connection setup.
@@ -176,6 +177,8 @@ client
 ↓   seccomp sandbox applied
 
 (communicates with the client directly)
+
+
 
 What the pre-auth child does:
 
