@@ -1,5 +1,5 @@
 # Analyze-OpenSSH
-Analyze OpenSSH architecture & source code
+Analyze OpenSSH architecture & source code (Version : OpenSSH 10.6p1(portable))
 
 Parts of the source code, other than the core functionality, have been omitted.
 
